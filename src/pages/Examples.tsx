@@ -52,7 +52,7 @@ const rows = [
 export function ComponentExamples() {
   const [selected, setSelected] = useState(0)
   return (
-    <PageFrame title="컴포넌트" sub="기본 컴포넌트예요. 각 파일 맨 위에 Naming, Variant, Token, Structure, Usage Rule 다섯 줄이 있어요. shadcn 표준 변수도 전부 pyospect 토큰에 연결돼 있어서 shadcn 컴포넌트를 같이 설치해도 같은 색과 radius를 써요. 모양 규칙까지 따라오지는 않아서 기본 Card는 테두리와 그림자를 그대로 가져요.">
+    <PageFrame title="컴포넌트" sub="기본 컴포넌트예요. shadcn 표준 변수도 전부 pyospect 토큰에 연결돼 있어서 shadcn 컴포넌트를 같이 설치해도 같은 색과 radius를 써요. 모양 규칙까지 따라오지는 않아서 기본 Card는 테두리와 그림자를 그대로 가져요.">
       <div className="flex flex-wrap gap-2">
         {DOC_CATALOG.map((d) => (
           <a key={d.slug} href={href(`/docs/${d.slug}`)} className="rounded-full bg-surface px-3 py-2 text-sm font-medium leading-5 text-text-2 glow transition-colors hover:bg-surface-2 hover:text-text">{d.title}</a>

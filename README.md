@@ -10,7 +10,7 @@ npx pyospectui
 
 이 한 줄이면 테마(pyospect neutral)와 컴포넌트, 배경 실험실이 함께 들어와요. `shadcn init`으로 막 만든 프로젝트처럼 shadcn 기본 `button.tsx`가 이미 있으면, CLI가 설치 전에 멈추고 `--overwrite`를 붙이라고 알려 줘요(`npx pyospectui --overwrite`). 몇 개만 고르려면 `npx pyospectui button card`처럼 이름을 붙여요. 프로젝트에 v0.3 테마(`--pyo-seed`)가 없으면 테마를 먼저 넣고, 있으면 컴포넌트만 넣어요. shadcn 명령을 그대로 쓰고 싶으면 `npx shadcn add https://ui.pyospect.com/r/v0.4.0/pyospect.json`이에요.
 
-- 문서: https://ui.pyospect.com/#/docs/button (컴포넌트마다 미리보기, 설치 명령, 사용 코드, 다섯 줄 문서)
+- 문서: https://ui.pyospect.com/#/docs/button (컴포넌트마다 미리보기, 설치 명령, 사용 코드, 사용 기준)
 - 테마: https://ui.pyospect.com/#/themes (브랜드 색을 넣고 라이트와 다크를 나란히 미리 봐요)
 - 실험실: https://ui.pyospect.com/#/lab (팔레트와 색감, 번짐, 종이결을 조절하고 시안과 PNG를 저장해요)
 - 규칙: [docs/TASTE.md](docs/TASTE.md) (문법만 있어요. 프리셋별 실제 값은 https://ui.pyospect.com/themes/pyospect.md)
