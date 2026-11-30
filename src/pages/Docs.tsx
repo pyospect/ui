@@ -9,6 +9,14 @@ import styles from "./Docs.module.css"
 
 const GROUPS = ["기본", "AI 협업 패턴"] as const
 const DOC_KEYS = ["Naming", "Variant", "Token", "Structure", "Usage Rule"]
+const BUTTON_PROPS = [
+  ["hierarchy", "버튼 강조 수준. primary, secondary, ghost, tint. 기본값: primary."],
+  ["size", "버튼 크기. sm, md, lg. 기본값: md."],
+  ["disabled", "버튼 비활성화. 기본값: false."],
+  ["type", "HTML 버튼 유형. button, submit, reset. 기본값: button."],
+  ["children", "버튼 레이블과 선택 아이콘. 아이콘은 앞이나 뒤에 한 개만 배치."],
+] as const
+
 
 export function Docs({ slug }: { slug: string }) {
   const demo = DEMOS.find((d) => d.slug === slug)
@@ -83,11 +91,24 @@ function DocArticle({ demo }: { demo: Demo }) {
           {showCode && <div id="doc-preview-code" className={styles.code}><CodeBlock code={demo.code} /></div>}
         </section>
 
+        {demo.slug === "button" && (
+          <section className={styles.section} aria-labelledby="doc-props-title">
+            <h2 id="doc-props-title" className={styles.sectionTitle}>Props</h2>
+            <dl className={styles.metadata}>
+              {BUTTON_PROPS.map(([name, description]) => (
+                <div key={name} className={styles.metadataRow}>
+                  <dt>{name}</dt>
+                  <dd>{description}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         <section className={styles.section} aria-labelledby="doc-contract-title">
-          <h2 id="doc-contract-title" className={styles.sectionTitle}>다섯 줄 문서</h2>
-          <p className="site-copy brand-copy text-text-2">컴포넌트 파일 맨 위 주석을 그대로 읽어온 거예요. 그래서 문서와 코드가 어긋나지 않아요.</p>
+          <h2 id="doc-contract-title" className={styles.sectionTitle}>사용 기준</h2>
           <dl className={styles.metadata}>
-            {DOC_KEYS.map((k) => (
+            {DOC_KEYS.filter((k) => demo.slug !== "button" || k !== "Variant").map((k) => (
               <div key={k} className={styles.metadataRow}>
                 <dt>{k}</dt>
                 <dd>{doc.lines[k] ?? ""}</dd>

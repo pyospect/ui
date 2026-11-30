@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react"
 import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from "react"
 import { useRoute, href } from "@/lib/router"
 import { BrandMenu } from "@/site/brand-menu"
@@ -70,8 +71,8 @@ export default function App() {
     : <Home />
 
   return (
-    <div className="min-h-dvh">
-      <nav aria-label="주 메뉴" className="site-chrome sticky top-0 z-40 bg-bg/90 backdrop-blur">
+    <div className="flex min-h-dvh flex-col">
+      <nav aria-label="주 메뉴" className="site-chrome sticky top-0 z-40 shrink-0 bg-bg/90 backdrop-blur">
         <div className={cn("relative mx-auto flex max-w-[1160px] flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 sm:h-16 sm:flex-nowrap sm:gap-6 sm:px-6 sm:py-0", shell && "lg:max-w-none")}>
           <a href={href("/")} className="order-1 flex min-w-0 flex-1 items-center gap-2 text-sm font-medium leading-6 tracking-normal text-text sm:flex-none sm:text-base">
             <span className="hidden size-4 rounded-full site-emblem sm:inline-block" aria-hidden />pyospectui
@@ -84,9 +85,9 @@ export default function App() {
                 target={to.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
                 aria-current={to === `#${section}` ? "page" : undefined}
-                className="shrink-0 rounded-full px-3 py-2 transition-colors hover:bg-surface-2 hover:text-text site-nav-link"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 transition-colors hover:bg-surface-2 hover:text-text site-nav-link"
               >
-                {label}
+                {label}{to.startsWith("https://") && <><ArrowUpRight className="size-3" aria-hidden="true" /><span className="sr-only"> (새 탭에서 열기)</span></>}
               </a>
             ))}
           </div>
@@ -110,7 +111,7 @@ export default function App() {
         </Suspense>
       </RouteBoundary>
 
-      <footer className={cn("site-chrome bg-surface", shell && "lg:hidden")}>
+      <footer className={cn("site-chrome mt-auto shrink-0 bg-surface", shell && "lg:hidden")}>
         <div className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 sm:grid-cols-[1fr_auto] sm:px-6">
           <div className="grid gap-2">
             <div className="flex items-center gap-2 text-base font-medium leading-6 tracking-normal text-text"><span className="size-4 rounded-full site-emblem" aria-hidden />pyospectui</div>
