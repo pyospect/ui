@@ -11,7 +11,7 @@
 .sidebarNav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
 .sidebarGroup { display: flex; flex: 0 0 auto; gap: 4px; }
 .sidebarGroupTitle { display: none; }
-.sidebarLink { flex-shrink: 0; padding: 10px 14px; border-radius: 9999px; color: var(--text-2); font-size: 14px; line-height: 1.5; text-decoration: none; font-weight: 400; letter-spacing: 0; }
+.sidebarLink { flex-shrink: 0; padding: 8px 12px; border-radius: 9999px; color: var(--text-2); font-size: 14px; line-height: 1.5; text-decoration: none; font-weight: 400; letter-spacing: 0; }
 .sidebarLink:hover { color: var(--text); background: var(--surface-2); }
 .sidebarLink[aria-current="page"] { color: var(--site-ink); background: var(--site-tint); }
 
@@ -43,7 +43,7 @@
   .sidebar { position: sticky; top: 96px; align-self: start; max-height: calc(100dvh - 112px); overflow-y: auto; scrollbar-width: thin; }
   .sidebarNav { display: grid; gap: 24px; overflow: visible; padding-bottom: 0; }
   .sidebarGroup { display: grid; gap: 4px; }
-  .sidebarGroupTitle { display: block; padding: 0 14px 8px; color: var(--text-3); font-size: 12px; line-height: 1.5; }
+  .sidebarGroupTitle { display: block; padding: 0 12px 8px; color: var(--text-3); font-size: 12px; line-height: 1.5; }
   .sidebarLink { border-radius: var(--radius); }
 }
 
@@ -51,3 +51,7 @@
   .layout { padding-inline: 16px; }
   .metadataRow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
+
+.pageNavLink { padding: 8px 12px; border-radius: var(--radius); color: var(--site-ink); text-decoration: underline; text-underline-offset: 4px; }
+.pageNavLink:hover { background: var(--surface-2); }
+.pageNavLink[rel="next"] { margin-inline-start: auto; }

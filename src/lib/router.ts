@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react"
+import { parseHash } from "./site-routes.mjs"
 
 // hash routing keeps the site static-host friendly: #/ and #/docs/<name>.
 // a query after "?" rides along (#/themes?brand=blue) and is not part of the path
 export function readHash() {
-  const h = window.location.hash.replace(/^#/, "")
-  const i = h.indexOf("?")
-  return { path: (i < 0 ? h : h.slice(0, i)) || "/", query: new URLSearchParams(i < 0 ? "" : h.slice(i + 1)) }
+  return parseHash(window.location.hash)
 }
 
 export function useRoute() {

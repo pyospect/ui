@@ -1,6 +1,6 @@
-// the site-wide brand. one choice re-themes every page: ?brand= in the hash wins, then localStorage, then pyospect green.
-// green is src/index.css itself; any other brand is one <style id="pyo-theme"> over :root and .dark (no reload).
-// favicon, OG image and theme-color stay green.
+// the site-wide brand. one choice re-themes every page: ?brand= in the hash wins, then localStorage, then the neutral pyospect preset.
+// Neutral is src/index.css itself; any other brand is one <style id="pyo-theme"> over :root and .dark (no reload).
+// Favicon and OG image are fixed site assets; browser chrome follows light/dark surfaces.
 import { useSyncExternalStore } from "react"
 import { resolveBrand, varDecl, DEFAULT_BRAND, type Theme } from "@/lib/theme"
 import { readHash, setHashQuery } from "@/lib/router"

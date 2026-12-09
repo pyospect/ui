@@ -10,7 +10,7 @@
     "registry:build": "node scripts/build-registry.mjs",
     "theme:check": "node scripts/theme-check.mjs",
     "lint:taste": "node scripts/taste-lint.mjs",
-    "check": "npm run theme:check && npm run lint:taste && node scripts/catalog-check.mjs && npm run check:wash && node --test scripts/geometry-check.test.mjs scripts/component-identity.test.mjs scripts/wash-engine-sync.test.mjs",
+    "check": "npm run theme:check && npm run lint:taste && node scripts/catalog-check.mjs && npm run check:wash && node --test scripts/geometry-check.test.mjs scripts/component-identity.test.mjs scripts/wash-engine-sync.test.mjs scripts/site-routes.test.mjs",
     "e2e:install": "bash scripts/e2e-install.sh",
     "check:geometry": "node scripts/geometry-check.mjs",
     "check:wash": "node scripts/wash-engine-sync.mjs"

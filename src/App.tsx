@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react"
 import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from "react"
 import { useRoute, href } from "@/lib/router"
 import { BrandMenu } from "@/site/brand-menu"
@@ -6,6 +5,11 @@ import { Home } from "@/pages/Home"
 import { cn } from "@/lib/utils"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { version } from "../package.json"
+import { DOCS_HOME, PAGE_TITLES, resolvePage } from "@/lib/site-routes.mjs"
+import catalog from "@/docs/catalog.json"
+import { ExternalLink, GITHUB, RESOURCES } from "@/site/links"
+import { PageFrame } from "@/pages/PageFrame"
+import { isDarkMode, normalizeMode, readStoredMode, SYSTEM_COLOR_QUERY, THEME_STORAGE_KEY } from "@/lib/color-mode"
 
 const Install = lazy(() => import("@/pages/Install").then((module) => ({ default: module.Install })))
 const Rules = lazy(() => import("@/pages/Rules").then((module) => ({ default: module.Rules })))
@@ -24,17 +28,28 @@ class RouteBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
-const NAV: [string, string][] = [["시작하기", "#/install"], ["문서", "#/docs/button"], ["테마", "#/themes"], ["실험실", "#/lab"], ["규칙", "#/rules"], ["GitHub", "https://github.com/pyospect/ui"]]
-const FOOTER: [string, string][] = [["GitHub", "https://github.com/pyospect/ui"], ["npm", "https://www.npmjs.com/package/pyospectui"], ["DESIGN.md", `${import.meta.env.BASE_URL}DESIGN.md`], ["TASTE.md", `${import.meta.env.BASE_URL}TASTE.md`], ["llms.txt", `${import.meta.env.BASE_URL}llms.txt`], ["pyospect.com", "https://pyospect.com"]]
+const NAV_PATHS = ["/install", DOCS_HOME, "/themes", "/lab", "/rules"]
+const FOOTER_EXTERNAL = [
+  ["GitHub 저장소", GITHUB],
+  ["npm 패키지", "https://www.npmjs.com/package/pyospectui"],
+  ["만든 사람의 사이트 (pyospect.com)", "https://pyospect.com"],
+] as const
+const navClass = "inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 transition-colors hover:bg-surface-2 hover:text-text site-nav-link"
+const footerClass = "rounded-md py-1 transition-colors hover:text-text"
+
+function focusMain() {
+  const main = document.querySelector<HTMLElement>("#page-content main")
+  if (!main) return
+  main.tabIndex = -1
+  main.focus({ preventScroll: true })
+}
 
 export default function App() {
-  const [mode, setMode] = useState<"light" | "dark" | "system">(() => {
-    try { const saved = localStorage.getItem("pyo-theme"); return saved === "dark" || saved === "system" ? saved : "light" } catch { return "light" }
-  })
-  const [systemDark, setSystemDark] = useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches)
-  const dark = mode === "dark" || (mode === "system" && systemDark)
+  const [mode, setMode] = useState(readStoredMode)
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia(SYSTEM_COLOR_QUERY).matches)
+  const dark = isDarkMode(mode, systemDark)
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)")
+    const media = window.matchMedia(SYSTEM_COLOR_QUERY)
     const update = () => setSystemDark(media.matches)
     update()
     media.addEventListener("change", update)
@@ -43,25 +58,27 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
     document.documentElement.style.colorScheme = dark ? "dark" : "light"
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0a0a" : "#fafafa")
-    try { localStorage.setItem("pyo-theme", mode) } catch {}
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim())
+    try { localStorage.setItem(THEME_STORAGE_KEY, mode) } catch {}
   }, [dark, mode])
   useEffect(() => {
     const update = (event: StorageEvent) => {
-      if (event.key !== "pyo-theme") return
-      setMode(event.newValue === "dark" || event.newValue === "system" ? event.newValue : "light")
+      if (event.key !== THEME_STORAGE_KEY) return
+      setMode(normalizeMode(event.newValue))
     }
     window.addEventListener("storage", update)
     return () => window.removeEventListener("storage", update)
   }, [])
   const path = useRoute()
-  const docs = path === "/docs" || path.startsWith("/docs/")
-  const docSlug = docs ? path.slice("/docs".length).replace(/^\/|\/$/g, "") || "button" : ""
-  // #/themes is a full-width app shell, one viewport tall from 1024 up: the nav spans it and the footer steps aside
+  const page = resolvePage(path, catalog)
   const shell = path === "/themes"
-  // the nav entry that holds this page: #/docs/<any> is 문서
-  const section = docs ? "/docs/button" : path
-  const screen = docs ? <Docs slug={docSlug} />
+  const section = page.kind === "docs" ? DOCS_HOME : path
+  useEffect(() => {
+    document.title = path === "/" ? page.title : `${page.title} | pyospectui`
+  }, [page.title, path])
+
+  const screen = page.kind === "docs" ? <Docs slug={page.slug} />
+    : page.kind === "missing" ? <PageFrame title={page.title} sub="주소를 확인하거나 첫 화면에서 다시 시작해 주세요."><a className="site-link w-fit underline underline-offset-4" href={href("/")}>pyospectui 첫 화면</a></PageFrame>
     : path === "/install" ? <Install />
     : path === "/rules" ? <Rules />
     : path === "/themes" ? <Themes />
@@ -72,28 +89,27 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <a href="#page-content" className="site-skip-link" onClick={(event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        focusMain()
+      }}>본문으로 건너뛰기</a>
       <nav aria-label="주 메뉴" className="site-chrome sticky top-0 z-40 shrink-0 bg-bg/90 backdrop-blur">
         <div className={cn("relative mx-auto flex max-w-[1160px] flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 sm:h-16 sm:flex-nowrap sm:gap-6 sm:px-6 sm:py-0", shell && "lg:max-w-none")}>
           <a href={href("/")} className="order-1 flex min-w-0 flex-1 items-center gap-2 text-sm font-medium leading-6 tracking-normal text-text sm:flex-none sm:text-base">
             <span className="hidden size-4 rounded-full site-emblem sm:inline-block" aria-hidden />pyospectui
           </a>
           <div className="order-4 flex min-w-0 basis-full items-center gap-1 overflow-x-auto text-sm leading-5 text-text-2 [scrollbar-width:none] sm:order-2 sm:flex-1 sm:basis-0">
-            {NAV.map(([label, to]) => (
-              <a
-                key={to}
-                href={to}
-                target={to.startsWith("http") ? "_blank" : undefined}
-                rel="noreferrer"
-                aria-current={to === `#${section}` ? "page" : undefined}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-2 transition-colors hover:bg-surface-2 hover:text-text site-nav-link"
-              >
-                {label}{to.startsWith("https://") && <><ArrowUpRight className="size-3" aria-hidden="true" /><span className="sr-only"> (새 탭에서 열기)</span></>}
+            {NAV_PATHS.map((to) => (
+              <a key={to} href={href(to)} aria-current={to === section ? "page" : undefined} className={navClass}>
+                {to === DOCS_HOME ? PAGE_TITLES["/docs"] : PAGE_TITLES[to]}
               </a>
             ))}
+            <ExternalLink href={GITHUB} className={navClass} withIcon>GitHub</ExternalLink>
           </div>
           <div className="order-2 shrink-0 sm:order-3"><BrandMenu /></div>
           <span className="order-3 w-32 shrink-0 sm:order-4">
-            <Select value={mode} onValueChange={(value) => setMode(value as "light" | "dark" | "system")}>
+            <Select value={mode} onValueChange={(value) => setMode(normalizeMode(value))}>
               <SelectTrigger aria-label="화면 테마" className="h-10 rounded-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="light">밝게</SelectItem>
@@ -105,11 +121,13 @@ export default function App() {
         </div>
       </nav>
 
-      <RouteBoundary key={path}>
-        <Suspense fallback={<main role="status" className="site-copy brand-body mx-auto min-h-[50dvh] max-w-[1160px] px-6 py-14 text-text-2">화면을 불러오고 있어요.</main>}>
-          {screen}
-        </Suspense>
-      </RouteBoundary>
+      <div id="page-content" className="contents">
+        <RouteBoundary key={path}>
+          <Suspense fallback={<main role="status" className="site-copy brand-body mx-auto min-h-[50dvh] max-w-[1160px] px-6 py-14 text-text-2">화면을 불러오고 있어요.</main>}>
+            {screen}
+          </Suspense>
+        </RouteBoundary>
+      </div>
 
       <footer className={cn("site-chrome mt-auto shrink-0 bg-surface", shell && "lg:hidden")}>
         <div className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 sm:grid-cols-[1fr_auto] sm:px-6">
@@ -118,11 +136,10 @@ export default function App() {
             <p className="text-sm leading-5 text-text-2 text-pretty">생각한 것을 직접 만들어요. 쓰는 사람이 이해하고 결정하기 쉽게 다듬어요.</p>
             <p className="text-xs leading-4 text-text-3">고경표 Kyoungpyo Koh, Product Designer. MIT License. v{version}</p>
           </div>
-          <div className="grid content-start gap-1 text-sm leading-5 text-text-2">
-            {FOOTER.map(([label, to]) => (
-              <a key={to} href={to} target="_blank" rel="noreferrer" className="rounded-sm py-1 transition-colors hover:text-text">{label}</a>
-            ))}
-          </div>
+          <nav aria-label="프로젝트와 참고 문서" className="grid content-start gap-1 text-sm leading-5 text-text-2">
+            {RESOURCES.map(([label, to]) => <a key={to} href={to} className={footerClass}>{label}</a>)}
+            {FOOTER_EXTERNAL.map(([label, to]) => <ExternalLink key={to} href={to} className={footerClass}>{label}</ExternalLink>)}
+          </nav>
         </div>
       </footer>
     </div>

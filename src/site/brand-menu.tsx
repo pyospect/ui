@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Swatches } from "@/site/swatches"
 import { useBrand, resetBrand } from "@/lib/brand"
+import { href } from "@/lib/router"
 import { DEFAULT_BRAND } from "@/lib/theme"
 
 export function BrandMenu() {
@@ -37,7 +38,7 @@ export function BrandMenu() {
         type="button"
         aria-label={`브랜드 색 바꾸기, 지금은 ${name}`}
         aria-expanded={open}
-        aria-controls={id}
+        aria-controls={open ? id : undefined}
         onClick={() => setOpen((v) => !v)}
         className="flex h-11 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-text-2 transition-colors hover:bg-surface-2 hover:text-text"
       >
@@ -61,7 +62,7 @@ export function BrandMenu() {
           <p className="text-xs leading-4 text-text-2 text-pretty">고르면 사이트 전체가 그 색으로 바뀌어요. 이 브라우저에 기억해 둘게요.</p>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" hierarchy="secondary" onClick={resetBrand} disabled={key === DEFAULT_BRAND}>기본으로 되돌리기</Button>
-            <Button size="sm" hierarchy="ghost" onClick={() => { setOpen(false); location.hash = "/themes" }}>직접 고르기</Button>
+            <a href={href("/themes")} onClick={() => setOpen(false)} className="site-link inline-flex items-center rounded-full px-3 text-sm font-medium underline underline-offset-4">브랜드 색 직접 고르기</a>
           </div>
         </div>
       )}

@@ -21,26 +21,27 @@ import { Chat, Bubble, ChatTime } from "@/components/ai/chat"
 import { ConnectionList, Connection } from "@/components/ai/connection"
 
 import { href } from "@/lib/router"
+import { docPath } from "@/lib/site-routes.mjs"
+import { cn } from "@/lib/utils"
 import { PageFrame } from "@/pages/PageFrame"
 import DOC_CATALOG from "@/docs/catalog.json"
 
-function Panel({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+type ExampleGroupProps = { title: string; children: React.ReactNode; className?: string }
+function ExampleGroup({ title, children, className, surface = false }: ExampleGroupProps & { surface?: boolean }) {
   return (
-    <div data-level="surface" className={concentric.insetEnd + " grid content-start gap-[var(--pyo-card-gap)] rounded-md bg-surface p-[var(--pyo-card-padding)] glow " + className}>
+    <section
+      data-level={surface ? "surface" : undefined}
+      className={cn("grid content-start", surface
+        ? [concentric.insetEnd, "gap-[var(--pyo-card-gap)] rounded-md bg-surface p-[var(--pyo-card-padding)] glow"]
+        : "gap-6", className)}
+    >
       <h2 className="text-sm font-medium leading-[1.5] text-text [overflow-wrap:anywhere]">{title}</h2>
       {children}
-    </div>
+    </section>
   )
 }
-
-function Block({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
-  return (
-    <div className={"grid content-start gap-6 " + className}>
-      <h2 className="text-sm font-medium leading-[1.5] text-text [overflow-wrap:anywhere]">{title}</h2>
-      {children}
-    </div>
-  )
-}
+const Panel = (props: ExampleGroupProps) => <ExampleGroup {...props} surface />
+const Block = (props: ExampleGroupProps) => <ExampleGroup {...props} />
 
 const rows = [
   ["2026-03-02", "서울역", "천안아산역", "고속철도", "96", "14,100원", "개인카드", "hint"],
@@ -53,11 +54,11 @@ export function ComponentExamples() {
   const [selected, setSelected] = useState(0)
   return (
     <PageFrame title="컴포넌트" sub="기본 컴포넌트예요. shadcn 표준 변수도 전부 pyospect 토큰에 연결돼 있어서 shadcn 컴포넌트를 같이 설치해도 같은 색과 radius를 써요. 모양 규칙까지 따라오지는 않아서 기본 Card는 테두리와 그림자를 그대로 가져요.">
-      <div className="flex flex-wrap gap-2">
+      <nav className="flex flex-wrap gap-2" aria-label="컴포넌트 문서 바로가기">
         {DOC_CATALOG.map((d) => (
-          <a key={d.slug} href={href(`/docs/${d.slug}`)} className="rounded-full bg-surface px-3 py-2 text-sm font-medium leading-5 text-text-2 glow transition-colors hover:bg-surface-2 hover:text-text">{d.title}</a>
+          <a key={d.slug} href={href(docPath(d.slug))} className="rounded-full bg-surface px-3 py-2 text-sm font-medium leading-5 text-text-2 glow transition-colors hover:bg-surface-2 hover:text-text">{d.title}</a>
         ))}
-      </div>
+      </nav>
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
         <Panel title="Button: primary, secondary, ghost, tint">
           <div className="flex flex-wrap items-center gap-2">

@@ -3,12 +3,12 @@ import { Button } from "@/components/ui/button"
 import { CopyCommand } from "@/components/ui/copy-command"
 import { CodeBlock } from "@/components/ui/code-block"
 import { DEMOS, type Demo } from "@/docs/demos"
-import { parseDoc } from "@/docs/parseDoc"
+import { DOC_KEYS, parseDoc } from "@/docs/parseDoc"
 import { href } from "@/lib/router"
+import { DOCS_HOME, docPath } from "@/lib/site-routes.mjs"
 import styles from "./Docs.module.css"
 
 const GROUPS = ["기본", "AI 협업 패턴"] as const
-const DOC_KEYS = ["Naming", "Variant", "Token", "Structure", "Usage Rule"]
 const BUTTON_PROPS = [
   ["hierarchy", "버튼 강조 수준. primary, secondary, ghost, tint. 기본값: primary."],
   ["size", "버튼 크기. sm, md, lg. 기본값: md."],
@@ -22,16 +22,16 @@ export function Docs({ slug }: { slug: string }) {
   const demo = DEMOS.find((d) => d.slug === slug)
 
   return (
-    <div className={styles.layout}>
+    <main className={styles.layout}>
       <aside className={styles.sidebar}>
-        <nav aria-label="컴포넌트" className={styles.sidebarNav}>
+        <nav aria-label="컴포넌트 문서 목록" className={styles.sidebarNav}>
           {GROUPS.map((g) => (
             <div key={g} className={styles.sidebarGroup}>
               <div className={styles.sidebarGroupTitle}>{g}</div>
               {DEMOS.filter((d) => d.group === g).map((d) => (
                 <a
                   key={d.slug}
-                  href={href(`/docs/${d.slug}`)}
+                  href={href(docPath(d.slug))}
                   aria-current={d.slug === demo?.slug ? "page" : undefined}
                   className={styles.sidebarLink}
                 >
@@ -48,9 +48,9 @@ export function Docs({ slug }: { slug: string }) {
           <h1 className="site-heading brand-heading">문서를 찾을 수 없어요</h1>
           <p className="site-copy brand-body text-text-2">주소를 확인하거나 컴포넌트 목록에서 보고 싶은 문서를 골라 주세요.</p>
         </header>
-        <a href={href("/docs/button")} className={styles.returnLink}>첫 컴포넌트 문서 보기</a>
+        <a href={href(DOCS_HOME)} className={styles.returnLink}>첫 컴포넌트 문서 보기</a>
       </article>}
-    </div>
+    </main>
   )
 }
 
@@ -88,12 +88,12 @@ function DocArticle({ demo }: { demo: Demo }) {
           <div data-doc-preview={demo.slug} data-level={demo.stage === "bg" ? "bg" : "surface"} className={`${styles.preview} ${demo.stage === "bg" ? styles.previewBg : styles.previewSurface}`}>
             {demo.demo}
           </div>
-          {showCode && <div id="doc-preview-code" className={styles.code}><CodeBlock code={demo.code} /></div>}
+          <div id="doc-preview-code" className={styles.code} hidden={!showCode}>{showCode && <CodeBlock code={demo.code} />}</div>
         </section>
 
         {demo.slug === "button" && (
           <section className={styles.section} aria-labelledby="doc-props-title">
-            <h2 id="doc-props-title" className={styles.sectionTitle}>Props</h2>
+            <h2 id="doc-props-title" className={styles.sectionTitle}>속성 (Props)</h2>
             <dl className={styles.metadata}>
               {BUTTON_PROPS.map(([name, description]) => (
                 <div key={name} className={styles.metadataRow}>
@@ -117,9 +117,9 @@ function DocArticle({ demo }: { demo: Demo }) {
           </dl>
         </section>
 
-        <nav className={styles.pageNav} aria-label="이전 다음">
-          {prev ? <Button hierarchy="ghost" size="sm" onClick={() => (location.hash = `/docs/${prev.slug}`)}>{prev.title}</Button> : <span />}
-          {next ? <Button hierarchy="ghost" size="sm" onClick={() => (location.hash = `/docs/${next.slug}`)}>{next.title}</Button> : <span />}
+        <nav className={styles.pageNav} aria-label="이전 및 다음 문서">
+          {prev && <a rel="prev" href={href(docPath(prev.slug))} className={styles.pageNavLink}>이전: {prev.title}</a>}
+          {next && <a rel="next" href={href(docPath(next.slug))} className={styles.pageNavLink}>다음: {next.title}</a>}
         </nav>
       </article>
   )

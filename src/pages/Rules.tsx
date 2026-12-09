@@ -1,4 +1,6 @@
 import { href } from "@/lib/router"
+import { DOCS_HOME } from "@/lib/site-routes.mjs"
+import { RESOURCES } from "@/site/links"
 import { PageFrame } from "@/pages/PageFrame"
 
 const RULES: [string, string][] = [
@@ -27,10 +29,8 @@ export function Rules() {
         ))}
       </dl>
       <nav className="site-copy flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="규칙 문서">
-        <a className="site-link underline underline-offset-4" href={href("/docs/button")}>컴포넌트 문서 보기</a>
-        <a className="site-link underline underline-offset-4" href={`${import.meta.env.BASE_URL}TASTE.md`}>TASTE.md</a>
-        <a className="site-link underline underline-offset-4" href={`${import.meta.env.BASE_URL}DESIGN.md`}>DESIGN.md</a>
-        <a className="site-link underline underline-offset-4" href={`${import.meta.env.BASE_URL}llms.txt`}>llms.txt</a>
+        <a className="site-link underline underline-offset-4" href={href(DOCS_HOME)}>컴포넌트 문서 보기</a>
+        {RESOURCES.map(([label, to]) => <a key={to} className="site-link underline underline-offset-4" href={to}>{label}</a>)}
       </nav>
     </PageFrame>
   )
