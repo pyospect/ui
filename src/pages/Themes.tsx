@@ -1,5 +1,6 @@
 import { isDarkMode, readStoredMode, SYSTEM_COLOR_QUERY } from "@/lib/color-mode"
 import { ExternalLink } from "@/site/links"
+import { registryItem, shadcn } from "@/lib/install-commands"
 // #/themes: a create screen with 280px controls and a responsive preview canvas.
 // Desktop controls and previews scroll independently; short viewports keep a usable minimum workspace height.
 // the canvas takes the site-wide brand (same generator output, same URL and storage state) and has its own light/dark.
@@ -28,7 +29,7 @@ import { Chat, Bubble, ChatTime } from "@/components/ai/chat"
 import { ConnectionList, Connection } from "@/components/ai/connection"
 import { Swatches } from "@/site/swatches"
 import { useBrand, setBrand, resetBrand } from "@/lib/brand"
-import { DEFAULT_BRAND, PRESETS, REGISTRY_BASE, isHex, toHex, modeLabel, varStyle, type Theme } from "@/lib/theme"
+import { DEFAULT_BRAND, PRESETS, isHex, toHex, modeLabel, varStyle, type Theme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 type Mode = "light" | "dark"
@@ -203,7 +204,7 @@ function ShadcnCommand({ theme }: { theme: Theme }) {
   return (
     <section aria-labelledby="shadcn-cmd" className="grid gap-2">
       <h2 id="shadcn-cmd" className="text-xs font-medium leading-4 text-text-3">shadcn 명령으로 받기</h2>
-      <CopyCommand command={`npx shadcn@~4.21 add ${REGISTRY_BASE}theme-${p.name}.json`} />
+      <CopyCommand command={`${shadcn} add ${registryItem(`theme-${p.name}`)}`} />
       <p className="site-copy text-sm leading-6 text-text-2 text-pretty">테마만 받아요. CSS 변수만 바뀌고 컴포넌트 파일은 그대로예요.</p>
     </section>
   )

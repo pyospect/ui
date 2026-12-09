@@ -3,12 +3,12 @@ import { Button } from "@/components/ui/button"
 import { CopyCommand } from "@/components/ui/copy-command"
 import { CodeBlock } from "@/components/ui/code-block"
 import { DEMOS, type Demo } from "@/docs/demos"
-import { DOC_KEYS, parseDoc } from "@/docs/parseDoc"
+import { DOC_KEYS, readComponentHeader } from "@/docs/component-header.mjs"
 import { href } from "@/lib/router"
 import { DOCS_HOME, docPath } from "@/lib/site-routes.mjs"
 import styles from "./Docs.module.css"
 
-const GROUPS = ["기본", "AI 협업 패턴"] as const
+const GROUPS = [...new Set(DEMOS.map((demo) => demo.group))]
 const BUTTON_PROPS = [
   ["hierarchy", "버튼 강조 수준. primary, secondary, ghost, tint. 기본값: primary."],
   ["size", "버튼 크기. sm, md, lg. 기본값: md."],
@@ -55,7 +55,7 @@ export function Docs({ slug }: { slug: string }) {
 }
 
 function DocArticle({ demo }: { demo: Demo }) {
-  const doc = parseDoc(demo.source)
+  const doc = readComponentHeader(demo.source)
   const [showCode, setShowCode] = useState(false)
   const idx = DEMOS.indexOf(demo)
   const prev = DEMOS[idx - 1]
@@ -111,7 +111,7 @@ function DocArticle({ demo }: { demo: Demo }) {
             {DOC_KEYS.filter((k) => demo.slug !== "button" || k !== "Variant").map((k) => (
               <div key={k} className={styles.metadataRow}>
                 <dt>{k}</dt>
-                <dd>{doc.lines[k] ?? ""}</dd>
+                <dd>{doc?.lines[k] ?? ""}</dd>
               </div>
             ))}
           </dl>

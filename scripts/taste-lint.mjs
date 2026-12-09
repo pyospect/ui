@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync, lstatSync } from "node:fs"
 import { join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
+import { DOC_KEYS, readComponentHeader } from "../src/docs/component-header.mjs"
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url))
 const DIRS = process.argv.slice(2).length ? process.argv.slice(2) : ["registry", "src"]
@@ -43,7 +44,6 @@ const RAW_COLOR = /\b(rgba?|hsla?|oklch|oklab|color-mix)\(/
 const OVERLAY = /(dialog|popover|sheet|drawer|dropdown|menu|tooltip|toast|command)\.tsx$/
 const HANGUL = /[가-힣]/
 const DOTS = /[—·ㆍ・]/
-const HEADER_KEYS = ["Naming", "Variant", "Token", "Structure", "Usage Rule"]
 // single words that are Tailwind utilities, so a class string is told apart from prose
 const BARE = new Set(["flex", "grid", "block", "inline", "hidden", "contents", "relative", "absolute", "fixed", "sticky", "static", "truncate", "underline", "italic", "uppercase", "lowercase", "capitalize", "sr-only", "rounded", "shadow", "border", "transition", "grow", "shrink", "isolate", "tabular", "one-line", "glow", "antialiased", "peer", "group", "container"])
 
@@ -76,17 +76,21 @@ for (const f of files) {
 
   // five-line header on every component
   if (inRegistry) {
-    const hdr = src.match(/^\/\*\*([\s\S]*?)\*\//)
-    if (!hdr) hit("doc/header", "error", f, 1, "", "no five-line header (Naming, Variant, Token, Structure, Usage Rule)")
+    const header = readComponentHeader(src)
+    if (!header) hit("doc/header", "error", f, 1, "", `no five-line header (${DOC_KEYS.join(", ")})`)
     else {
       let last = -1
-      for (const k of HEADER_KEYS) {
-        const i = hdr[1].search(new RegExp(`\\n \\* ${k} `))
-        if (i < 0) hit("doc/header", "error", f, 1, k, "header key missing")
-        else if (i < last) hit("doc/header", "error", f, 1, k, "header keys out of order")
-        else last = i
+      for (const key of DOC_KEYS) {
+        const first = header.keys.indexOf(key)
+        if (first === -1 || !header.lines[key]) hit("doc/header", "error", f, 1, key, "header key missing or empty")
+        else {
+          if (first < last) hit("doc/header", "error", f, 1, key, "header keys out of order")
+          last = Math.max(first, last)
+        }
+        if (first !== header.keys.lastIndexOf(key)) hit("doc/header", "error", f, 1, key, "duplicate header key")
       }
-      if (HEX.test(hdr[1])) hit("doc/header", "error", f, 1, hdr[1].match(HEX)[0], "hex in the header; name the token")
+      const hex = header.raw.match(HEX)?.[0]
+      if (hex) hit("doc/header", "error", f, 1, hex, "hex in the header; name the token")
     }
   }
 

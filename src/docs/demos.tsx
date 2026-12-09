@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import catalog from "./catalog.json"
 import { Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input, Field, Label, Help } from "@/components/ui/input"
@@ -44,10 +45,7 @@ import versionsSrc from "@/components/ai/versions.tsx?raw"
 import chatSrc from "@/components/ai/chat.tsx?raw"
 import connectionSrc from "@/components/ai/connection.tsx?raw"
 
-export type Demo = {
-  slug: string
-  title: string
-  group: "기본" | "AI 협업 패턴"
+type DemoContent = {
   summary: string
   source: string
   demo: ReactNode
@@ -56,9 +54,8 @@ export type Demo = {
   stage?: "bg"
 }
 
-export const DEMOS: Demo[] = [
-  {
-    slug: "button", title: "Button", group: "기본",
+const DEMO_CONTENT = {
+  "button": {
     summary: "primary, secondary, ghost, tint. 한 화면에 primary는 하나이고 라벨은 동사예요. 아래 긴 라벨은 버튼 안에서 말줄임하는 예시예요.",
     source: buttonSrc,
     demo: (
@@ -82,8 +79,7 @@ export const DEMOS: Demo[] = [
 <Button hierarchy="ghost">더 보기</Button>
 <Button size="sm">작게</Button>`,
   },
-  {
-    slug: "input", title: "Input", group: "기본",
+  "input": {
     summary: "10% 농도의 부드러운 경계와 선명한 focus를 써요. Field, Label, Help가 같이 들어 있고 라벨은 항상 위예요.",
     source: inputSrc,
     demo: (
@@ -108,8 +104,7 @@ export const DEMOS: Demo[] = [
   <Help id="name-help">팀원에게 보이는 이름이에요.</Help>
 </Field>`,
   },
-  {
-    slug: "select", title: "Select", group: "기본",
+  "select": {
     summary: "닫힌 버튼과 열린 목록 모두 같은 테마를 써요. 방향키로 살펴보고 Enter로 고르며, Escape로 닫을 수 있어요.",
     source: selectSrc,
     demo: (
@@ -140,8 +135,7 @@ export const DEMOS: Demo[] = [
   </SelectContent>
 </Select>`,
   },
-  {
-    slug: "switch", title: "Switch", group: "기본",
+  "switch": {
     summary: "트랙 28, 핸들 20, padding 4. Control 줄이 라벨과 스위치를 한 줄로 붙잡아요.",
     source: switchSrc,
     demo: (
@@ -159,8 +153,7 @@ import { Label } from "@/components/ui/input"
   <Switch id="ai" defaultChecked />
 </Control>`,
   },
-  {
-    slug: "card", title: "Card", group: "기본",
+  "card": {
     summary: "surface 톤 위에 24px 여백과 20px 간격을 두고, 설명은 14px와 행간 1.85로 보여요. 카드 속 카드는 없어요.",
     source: cardSrc,
     stage: "bg",
@@ -188,8 +181,7 @@ import { Label } from "@/components/ui/input"
   </CardBody>
 </Card>`,
   },
-  {
-    slug: "tag", title: "Tag", group: "기본",
+  "tag": {
     summary: "full radius pill. 색이 있는 톤은 단색 fill에 그 fill의 글자색이에요. 밝은 브랜드면 brand 태그는 검은 글자예요. 긴 라벨은 영역 안에서 말줄임해요.",
     source: tagSrc,
     demo: (
@@ -205,8 +197,7 @@ import { Label } from "@/components/ui/input"
 <Tag tone="warn">확인 필요</Tag>
 <Tag tone="danger">실패</Tag>`,
   },
-  {
-    slug: "dialog", title: "Dialog", group: "기본",
+  "dialog": {
     summary: "긴 내용은 창 안에서 스크롤하고 제목은 줄바꿈해 읽을 수 있어요. 제목은 질문이고 primary 버튼이 그 답이에요.",
     source: dialogSrc,
     demo: (
@@ -237,8 +228,7 @@ import { Label } from "@/components/ui/input"
   </DialogContent>
 </Dialog>`,
   },
-  {
-    slug: "list", title: "List", group: "기본",
+  "list": {
     summary: "row는 button이라 키보드로 닿아요. hover와 선택은 row 배경으로만이에요.",
     source: listSrc,
     stage: "bg",
@@ -256,8 +246,7 @@ import { Label } from "@/components/ui/input"
   <ListItem meta="TASK-102">배송지 저장 화면</ListItem>
 </List>`,
   },
-  {
-    slug: "table", title: "Table", group: "기본",
+  "table": {
     summary: "숫자는 오른쪽 정렬에 tabular, 행 사이에 선이 없어요. 넓으면 안에서만 가로 스크롤이에요.",
     source: tableSrc,
     stage: "bg",
@@ -285,8 +274,7 @@ import { Label } from "@/components/ui/input"
   </Table>
 </TableWrap>`,
   },
-  {
-    slug: "skeleton", title: "Skeleton", group: "기본",
+  "skeleton": {
     summary: "회색 바만 있어요. 일러스트도 스피너도 없어요.",
     source: skeletonSrc,
     demo: <SkeletonText className="max-w-[400px]" />,
@@ -295,8 +283,7 @@ import { Label } from "@/components/ui/input"
 <SkeletonText lines={4} />
 <Skeleton style={{ width: "60%" }} />`,
   },
-  {
-    slug: "empty", title: "Empty", group: "기본",
+  "empty": {
     summary: "제목과 설명, 버튼 하나를 왼쪽에 정렬해요. 긴 안내 문장은 충분한 행간으로 줄바꿈해요.",
     source: emptySrc,
     stage: "bg",
@@ -309,8 +296,7 @@ import { Label } from "@/components/ui/input"
   action={<Button size="sm">Jira 연결하기</Button>}
 />`,
   },
-  {
-    slug: "copy-command", title: "CopyCommand", group: "기본",
+  "copy-command": {
     summary: "터미널 명령어 한 줄과 복사 버튼이에요. 누르면 복사했어요가 1.2초 보여요.",
     source: copyCommandSrc,
     demo: <CopyCommand command="npx pyospectui" className="max-w-[400px]" />,
@@ -319,8 +305,7 @@ import { Label } from "@/components/ui/input"
 <CopyCommand command="npx pyospectui" />
 <CopyCommand command="npm run dev" size="lg" />`,
   },
-  {
-    slug: "code-block", title: "CodeBlock", group: "기본",
+  "code-block": {
     summary: "붙여넣을 코드 블록이에요. 긴 줄은 블록 안에서만 가로 스크롤이에요.",
     source: codeBlockSrc,
     demo: <CodeBlock code={`import { Button } from "@/components/ui/button"\n\n<Button>저장하기</Button>`} className="max-w-[480px]" />,
@@ -328,8 +313,7 @@ import { Label } from "@/components/ui/input"
 
 <CodeBlock language="tsx" code={source} />`,
   },
-  {
-    slug: "thinking", title: "Thinking", group: "AI 협업 패턴",
+  "thinking": {
     summary: "에이전트의 접히는 생각 블록이에요. 진행 중이면 점이 깜빡이고, 끝나면 제목이 과거형이에요.",
     source: thinkingSrc,
     demo: <Thinking open className="max-w-[520px]" title="25초 동안 생각했어요" steps={["이 티켓이 단순 문구 수정인지, 조건 분기까지 바뀌는지부터 나눠서 볼게요.", "영향받는 화면과 기능이 어디까지인지 확인할게요."]} />,
@@ -341,8 +325,7 @@ import { Label } from "@/components/ui/input"
   steps={["이 티켓이 단순 문구 수정인지부터 볼게요.", "영향받는 화면을 확인할게요."]}
 />`,
   },
-  {
-    slug: "validation-card", title: "ValidationCard", group: "AI 협업 패턴",
+  "validation-card": {
     summary: "에이전트가 돌린 검증 하나예요. 제목과 검증 이유는 줄바꿈해 읽을 수 있고, 오른쪽에 상태 pill이 있어요.",
     source: validationSrc,
     demo: (
@@ -356,8 +339,7 @@ import { Label } from "@/components/ui/input"
 
 <ValidationCard title="Semantic Token" reason="raw 색상 값 두 곳을 썼어요" status="danger" />`,
   },
-  {
-    slug: "steps", title: "Steps", group: "AI 협업 패턴",
+  "steps": {
     summary: "채운 원은 에이전트가 처리하고, 점선 원은 사람이 결정해요. 범례를 항상 같이 보여주고 좁은 화면에서는 한 열로 놓아요.",
     source: stepsSrc,
     demo: (
@@ -378,8 +360,7 @@ import { Label } from "@/components/ui/input"
   <Step index={2} who="human" title="검토" text="확정은 사람이 결정해요." />
 </Steps>`,
   },
-  {
-    slug: "decision-card", title: "DecisionCard", group: "AI 협업 패턴",
+  "decision-card": {
     summary: "에이전트가 만든 결과물과 다음 선택지예요. 사람이 눌러야 넘어가요.",
     source: decisionSrc,
     demo: <DecisionCard className="max-w-[520px]" title="ORDER-42 변경안" proceedLabel="스펙 작성하기" />,
@@ -387,8 +368,7 @@ import { Label } from "@/components/ui/input"
 
 <DecisionCard title="ORDER-42 변경안" proceedLabel="스펙 작성하기" onProceed={() => {}} />`,
   },
-  {
-    slug: "diff", title: "Diff", group: "AI 협업 패턴",
+  "diff": {
     summary: "코드 변경이에요. 추가와 삭제는 tint 배경과 줄 앞의 +, - 기호로 구분해요.",
     source: diffSrc,
     demo: (
@@ -405,8 +385,7 @@ import { Label } from "@/components/ui/input"
   <DiffLine kind="add">cart.clearPayment();</DiffLine>
 </Diff>`,
   },
-  {
-    slug: "versions", title: "Versions", group: "AI 협업 패턴",
+  "versions": {
     summary: "현재 버전만 tint예요. 나머지는 면이 없어요.",
     source: versionsSrc,
     demo: (
@@ -422,8 +401,7 @@ import { Label } from "@/components/ui/input"
   <Version label="v1" meta="어제" note="처음 작성한 스펙이에요" />
 </Versions>`,
   },
-  {
-    slug: "chat", title: "Chat", group: "AI 협업 패턴",
+  "chat": {
     summary: "사람은 오른쪽 brand 틴트, 에이전트는 왼쪽 면이에요. brand 채움은 에이전트가 처리한 것에만 써요.",
     source: chatSrc,
     demo: (
@@ -441,8 +419,7 @@ import { Label } from "@/components/ui/input"
   <ChatTime>방금</ChatTime>
 </Chat>`,
   },
-  {
-    slug: "connection", title: "Connection", group: "AI 협업 패턴",
+  "connection": {
     summary: "도구 연결 상태예요. 연결됐으면 ok 점, 아니면 빈 점과 연결하기 버튼이에요. 좁은 영역에서도 상태 문구는 줄바꿈해서 보여줘요.",
     source: connectionSrc,
     demo: (
@@ -459,4 +436,12 @@ import { Label } from "@/components/ui/input"
   <Connection name="Git" connected={false} action={<Button hierarchy="ghost" size="sm">연결하기</Button>} />
 </ConnectionList>`,
   },
-]
+} satisfies Record<string, DemoContent>
+
+export type Demo = (typeof catalog)[number] & DemoContent
+const contentBySlug = new Map<string, DemoContent>(Object.entries(DEMO_CONTENT))
+export const DEMOS: Demo[] = catalog.map((entry) => {
+  const content = contentBySlug.get(entry.slug)
+  if (!content) throw new Error(`No demo for ${entry.slug}`)
+  return { ...entry, ...content }
+})
