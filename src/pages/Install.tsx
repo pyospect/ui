@@ -30,9 +30,9 @@ export function Install() {
         <p className="site-copy brand-body text-text text-pretty">{POSITIONING}</p>
         {INSTALL.map(({ title, text, command }, index) => <InstallCard key={title} title={`${index + 1}. ${title}`} text={text} command={command} />)}
         <InstallCard title="내 브랜드 색으로" text="2번 대신 써요. 규칙이 나머지 색을 만들고 대비를 검사한 뒤에 설치해요." command={'cd my-app && npx pyospectui --brand "#3366FF" --overwrite'}>
-          <p className="site-copy brand-copy text-text-2 text-pretty">미리 만든 프리셋 {PRESETS.length}개와 미리보기는 <a href={href("/themes")} className="site-link font-medium underline underline-offset-4">테마 페이지</a>에 있어요. 이미 설치한 프로젝트에서 이 명령을 쓰면 색 변수만 바뀌어요.</p>
+          <p className="site-copy site-prose text-text-2 text-pretty">미리 만든 프리셋 {PRESETS.length}개와 미리보기는 <a href={href("/themes")} className="site-link font-medium underline underline-offset-4">테마 페이지</a>에 있어요. 이미 설치한 프로젝트에서 이 명령을 쓰면 색 변수만 바뀌어요.</p>
         </InstallCard>
-        <p className="site-copy brand-copy text-text-2 text-pretty">몇 개만 고르려면 <code className="font-mono text-xs">npx pyospectui button card</code>처럼 이름을 붙여요. shadcn 명령을 그대로 쓰고 싶으면 레지스트리 주소는 <code className="font-mono text-xs">{REGISTRY_BASE}pyospect.json</code>이에요. <a className="site-link underline underline-offset-4" href={`${REGISTRY_BASE}pyospect.json`}>설치용 레지스트리 JSON 열기</a></p>
+        <p className="site-copy site-prose text-text-2 text-pretty">몇 개만 고르려면 <code className="font-mono text-xs">npx pyospectui button card</code>처럼 이름을 붙여요. shadcn 명령을 그대로 쓰고 싶으면 레지스트리 주소는 <code className="font-mono text-xs">{REGISTRY_BASE}pyospect.json</code>이에요. <a className="site-link underline underline-offset-4" href={`${REGISTRY_BASE}pyospect.json`}>설치용 레지스트리 JSON 열기</a></p>
       </div>
     </PageFrame>
   )

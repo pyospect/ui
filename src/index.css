@@ -270,21 +270,42 @@
 /* Website identity only. Component, registry, and preset tokens remain independent. */
 :root {
   --site-vermilion: #F0522B;
+  --site-paper: #F7F7F5;
   --site-ink: #A22F17;
   --site-tint: #FCEAE5;
 }
 .dark {
+  --site-paper: var(--bg);
   --site-ink: #FFA38B;
   --site-tint: #39221D;
 }
-.site-emblem { background-color: var(--site-vermilion); }
+/* Shared public-site chrome. UI adds an independent second row on mobile. */
+.site-header { background: var(--site-paper); box-shadow: inset 0 -1px var(--border); }
+.site-topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 56px 44px;
+  align-items: center;
+}
+.site-identity { grid-area: 1 / 1; width: fit-content; }
+.site-top-actions { grid-area: 1 / 2; }
+.site-section-nav { grid-area: 2 / 1 / auto / -1; min-height: 44px; }
+.site-help-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; border-radius: 9999px; font-size: 14px; color: var(--text); white-space: nowrap; }
+.site-help-link:hover { color: var(--site-ink); background: var(--surface-2); }
+.site-header :focus-visible { outline-color: var(--site-ink); }
+@media (min-width: 768px) {
+  .site-topbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 64px; column-gap: 16px; }
+  .site-section-nav { grid-area: 1 / 2; }
+  .site-top-actions { grid-area: 1 / 3; }
+}
 .site-link, .site-nav-link[aria-current="page"] { color: var(--site-ink); }
 .site-chrome, .site-copy { font-weight: 400; letter-spacing: 0; }
-.site-heading { font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+.site-heading { font-size: clamp(32px, 4.5vw, 48px); font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+.site-prose, .site-copy.brand-body { max-width: 720px; font-size: 16px; line-height: 1.7; letter-spacing: 0; }
 
 /* The hosted laboratory shares editorial typography without changing the installable Wash Lab. */
 .site-lab p { font-weight: 400; letter-spacing: 0; }
-.site-lab h1 { font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+.site-lab h1 { font-size: clamp(32px, 4.5vw, 48px); font-weight: 500; line-height: 1.2; letter-spacing: 0; }
 .site-lab p:has(+ h1) { display: none; }
 
 /* Keep the keyboard shortcut above sticky navigation without adding visible chrome. */

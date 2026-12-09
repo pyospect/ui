@@ -1,3 +1,4 @@
+import { Monitor, Moon, Sun } from "lucide-react"
 import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from "react"
 import { useRoute, href } from "@/lib/router"
 import { BrandMenu } from "@/site/brand-menu"
@@ -7,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { version } from "../package.json"
 import { DOCS_HOME, PAGE_TITLES, resolvePage } from "@/lib/site-routes.mjs"
 import catalog from "@/docs/catalog.json"
-import { ExternalLink, GITHUB, RESOURCES } from "@/site/links"
+import { ExternalLink, GITHUB, HELP_LINK, RESOURCES } from "@/site/links"
 import { PageFrame } from "@/pages/PageFrame"
 import { isDarkMode, normalizeMode, readStoredMode, SYSTEM_COLOR_QUERY, THEME_STORAGE_KEY } from "@/lib/color-mode"
 
@@ -48,6 +49,7 @@ export default function App() {
   const [mode, setMode] = useState(readStoredMode)
   const [systemDark, setSystemDark] = useState(() => window.matchMedia(SYSTEM_COLOR_QUERY).matches)
   const dark = isDarkMode(mode, systemDark)
+  const ThemeIcon = mode === "system" ? Monitor : mode === "dark" ? Moon : Sun
   useEffect(() => {
     const media = window.matchMedia(SYSTEM_COLOR_QUERY)
     const update = () => setSystemDark(media.matches)
@@ -94,32 +96,35 @@ export default function App() {
         event.preventDefault()
         focusMain()
       }}>본문으로 건너뛰기</a>
-      <nav aria-label="주 메뉴" className="site-chrome sticky top-0 z-40 shrink-0 bg-bg/90 backdrop-blur">
-        <div className={cn("relative mx-auto flex max-w-[1160px] flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 sm:h-16 sm:flex-nowrap sm:gap-6 sm:px-6 sm:py-0", shell && "lg:max-w-none")}>
-          <a href={href("/")} className="order-1 flex min-w-0 flex-1 items-center gap-2 text-sm font-medium leading-6 tracking-normal text-text sm:flex-none sm:text-base">
-            <span className="hidden size-4 rounded-full site-emblem sm:inline-block" aria-hidden />pyospectui
+      <header className="site-chrome site-header sticky top-0 z-40 shrink-0">
+        <div className={cn("site-topbar relative mx-auto max-w-[1160px] px-3 md:px-6", shell && "lg:max-w-none")}>
+          <a href={href("/")} className="site-identity inline-flex min-w-0 items-center gap-2 text-base font-medium leading-6 text-text">
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} className="size-5 shrink-0" width="20" height="20" alt="" />pyospectui
           </a>
-          <div className="order-4 flex min-w-0 basis-full items-center gap-1 overflow-x-auto text-sm leading-5 text-text-2 [scrollbar-width:none] sm:order-2 sm:flex-1 sm:basis-0">
+          <nav aria-label="UI 문서 메뉴" className="site-section-nav flex min-w-0 items-center gap-1 overflow-x-auto text-sm leading-5 text-text-2 [scrollbar-width:none]">
             {NAV_PATHS.map((to) => (
               <a key={to} href={href(to)} aria-current={to === section ? "page" : undefined} className={navClass}>
                 {to === DOCS_HOME ? PAGE_TITLES["/docs"] : PAGE_TITLES[to]}
               </a>
             ))}
-            <ExternalLink href={GITHUB} className={navClass} withIcon>GitHub</ExternalLink>
-          </div>
-          <div className="order-2 shrink-0 sm:order-3"><BrandMenu /></div>
-          <span className="order-3 w-32 shrink-0 sm:order-4">
+          </nav>
+          <div className="site-top-actions flex items-center gap-1 md:gap-2">
+            <BrandMenu />
             <Select value={mode} onValueChange={(value) => setMode(normalizeMode(value))}>
-              <SelectTrigger aria-label="화면 테마" className="h-10 rounded-full"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label="화면 테마" className="h-11 w-11 justify-center rounded-full p-2 md:w-32 md:justify-between md:px-3 max-md:[&>svg:last-child]:hidden">
+                <ThemeIcon className="size-4 md:hidden" aria-hidden />
+                <span className="max-md:sr-only"><SelectValue /></span>
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="light">밝게</SelectItem>
                 <SelectItem value="dark">어둡게</SelectItem>
                 <SelectItem value="system">시스템 설정</SelectItem>
               </SelectContent>
             </Select>
-          </span>
+            <a href={HELP_LINK.href} className="site-help-link shrink-0">{HELP_LINK.label}</a>
+          </div>
         </div>
-      </nav>
+      </header>
 
       <div id="page-content" className="contents">
         <RouteBoundary key={path}>
@@ -132,11 +137,12 @@ export default function App() {
       <footer className={cn("site-chrome mt-auto shrink-0 bg-surface", shell && "lg:hidden")}>
         <div className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 sm:grid-cols-[1fr_auto] sm:px-6">
           <div className="grid gap-2">
-            <div className="flex items-center gap-2 text-base font-medium leading-6 tracking-normal text-text"><span className="size-4 rounded-full site-emblem" aria-hidden />pyospectui</div>
-            <p className="text-sm leading-5 text-text-2 text-pretty">생각한 것을 직접 만들어요. 쓰는 사람이 이해하고 결정하기 쉽게 다듬어요.</p>
-            <p className="text-xs leading-4 text-text-3">고경표 Kyoungpyo Koh, Product Designer. MIT License. v{version}</p>
+            <div className="flex items-center gap-2 text-base font-medium leading-6 tracking-normal text-text"><img src={`${import.meta.env.BASE_URL}favicon.svg`} className="size-5 shrink-0" width="20" height="20" alt="" />pyospectui</div>
+            <p className="text-sm leading-5 text-text-2 text-pretty">한국어 제품을 만들 때 쓰는 디자인 규칙과 컴포넌트를 공개해요.</p>
+            <p className="text-xs leading-4 text-text-3">고경표가 만들어요. MIT 라이선스. v{version}</p>
           </div>
           <nav aria-label="프로젝트와 참고 문서" className="grid content-start gap-1 text-sm leading-5 text-text-2">
+            <a href={HELP_LINK.href} className={footerClass}>{HELP_LINK.label}</a>
             {RESOURCES.map(([label, to]) => <a key={to} href={to} className={footerClass}>{label}</a>)}
             {FOOTER_EXTERNAL.map(([label, to]) => <ExternalLink key={to} href={to} className={footerClass}>{label}</ExternalLink>)}
           </nav>

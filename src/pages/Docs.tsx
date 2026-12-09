@@ -72,7 +72,7 @@ function DocArticle({ demo }: { demo: Demo }) {
         <section className={styles.section} aria-labelledby="doc-install-title">
           <h2 id="doc-install-title" className={styles.sectionTitle}>설치</h2>
           <CopyCommand command={`npx pyospectui ${demo.slug}`} />
-          <p className="site-copy brand-copy text-text-2 text-pretty">
+          <p className="site-copy site-prose text-text-2 text-pretty">
             프로젝트에 pyospect 테마가 없으면 테마를 먼저 같이 받아요. 이미 있으면 컴포넌트만 받고 색은 그대로예요. 브랜드 색은 <a href={href("/themes")} className="site-link font-medium underline underline-offset-4">테마 페이지</a>에서 골라요.
           </p>
         </section>

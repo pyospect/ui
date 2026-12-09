@@ -476,7 +476,7 @@ export function Themes() {
         <p className="site-copy text-sm leading-6 text-text-2 text-pretty">색을 고르면 규칙이 나머지 색을 만들고 검사해요. 사이트 전체가 바로 바뀌고 주소에 남아요.</p>
       </header>
 
-      <div className="sticky top-[100px] z-30 sm:top-16 -mx-4 flex items-center gap-2 bg-bg/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:col-start-1 lg:mx-0 lg:grid lg:gap-3 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+      <div className="sticky top-[100px] z-30 md:top-16 -mx-4 flex items-center gap-2 bg-bg/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:col-start-1 lg:mx-0 lg:grid lg:gap-3 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
         <Swatches className="min-w-0 flex-1 flex-nowrap overflow-x-auto [scrollbar-width:none] lg:grid lg:grid-cols-5 lg:overflow-visible" />
         <div className="flex shrink-0 gap-2">
           <ModeToggle mode={mode} onMode={setMode} className="w-36 lg:w-auto lg:flex-1" />
