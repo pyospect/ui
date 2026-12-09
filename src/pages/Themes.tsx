@@ -1,3 +1,5 @@
+import { isDarkMode, readStoredMode, SYSTEM_COLOR_QUERY } from "@/lib/color-mode"
+import { ExternalLink } from "@/site/links"
 // #/themes: a create screen with 280px controls and a responsive preview canvas.
 // Desktop controls and previews scroll independently; short viewports keep a usable minimum workspace height.
 // the canvas takes the site-wide brand (same generator output, same URL and storage state) and has its own light/dark.
@@ -185,9 +187,9 @@ function About({ theme }: { theme: Theme }) {
             ))}
           </ul>
           {preset && (
-            <a className="text-xs font-medium leading-4 text-brand-ink underline underline-offset-4" href={`${import.meta.env.BASE_URL}themes/${preset.name}.md`} target="_blank" rel="noreferrer">
+            <ExternalLink className="text-xs font-medium leading-4 text-brand-ink underline underline-offset-4" href={`${import.meta.env.BASE_URL}themes/${preset.name}.md`}>
               전체 값과 대비표 열기
-            </a>
+            </ExternalLink>
           )}
         </div>
       </details>
@@ -464,16 +466,11 @@ function PageToggle({ page, onPage }: { page: number; onPage: (p: number) => voi
 
 export function Themes() {
   const { theme } = useBrand()
-  const [mode, setMode] = useState<Mode>(() => {
-    try {
-      const saved = localStorage.getItem("pyo-theme")
-      return saved === "dark" || (saved === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"
-    } catch { return document.documentElement.classList.contains("dark") ? "dark" : "light" }
-  })
+  const [mode, setMode] = useState<Mode>(() => isDarkMode(readStoredMode(), window.matchMedia(SYSTEM_COLOR_QUERY).matches) ? "dark" : "light")
   const [page, setPage] = useState(0)
   // the left column: header, the swatch bar (sticky under the nav below 1024), details that scroll inside, actions pinned at the bottom
   return (
-    <div className="mx-auto grid gap-4 px-4 pb-16 sm:px-6 lg:h-[max(840px,calc(100dvh-64px))] lg:grid-cols-[280px_minmax(0,1fr)] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] lg:gap-x-6 lg:gap-y-4 lg:overflow-hidden lg:pb-4 lg:pt-2">
+    <main className="mx-auto grid gap-4 px-4 pb-16 sm:px-6 lg:h-[max(840px,calc(100dvh-64px))] lg:grid-cols-[280px_minmax(0,1fr)] lg:grid-rows-[auto_auto_minmax(0,1fr)_auto] lg:gap-x-6 lg:gap-y-4 lg:overflow-hidden lg:pb-4 lg:pt-2">
       <header className="grid gap-1 pt-4 lg:col-start-1 lg:pt-0">
         <h1 className="site-heading brand-heading text-text">테마 만들기</h1>
         <p className="site-copy text-sm leading-6 text-text-2 text-pretty">색을 고르면 규칙이 나머지 색을 만들고 검사해요. 사이트 전체가 바로 바뀌고 주소에 남아요.</p>
@@ -498,6 +495,6 @@ export function Themes() {
       </div>
 
       <Canvas mode={mode} page={page} theme={theme} />
-    </div>
+    </main>
   )
 }

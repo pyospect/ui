@@ -286,3 +286,17 @@
 .site-lab p { font-weight: 400; letter-spacing: 0; }
 .site-lab h1 { font-weight: 500; line-height: 1.2; letter-spacing: 0; }
 .site-lab p:has(+ h1) { display: none; }
+
+/* Keep the keyboard shortcut above sticky navigation without adding visible chrome. */
+.site-skip-link {
+  position: fixed;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 60;
+  transform: translateY(calc(-100% - 8px));
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  background: var(--brand);
+  color: var(--brand-text);
+}
+.site-skip-link:focus-visible { transform: none; }
