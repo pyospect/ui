@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef } from "react"
 import { cn } from "@/lib/utils"
 
 const base = import.meta.env.BASE_URL
+export const HELP_LINK = { label: "도움말·정책", href: "https://pyospect.com/help" } as const // taste-lint-ignore copy/punctuation
 export const GITHUB = "https://github.com/pyospect/ui"
 export const RESOURCES = [
   ["디자인 시스템 원칙 (DESIGN.md)", `${base}DESIGN.md`],

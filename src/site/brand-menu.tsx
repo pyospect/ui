@@ -40,10 +40,10 @@ export function BrandMenu() {
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-text-2 transition-colors hover:bg-surface-2 hover:text-text"
+        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full md:w-auto md:px-3 text-text-2 transition-colors hover:bg-surface-2 hover:text-text"
       >
         <span className="size-4 rounded-full bg-brand-graphic" aria-hidden />
-        <ChevronDown className="hidden size-4 sm:block" aria-hidden />
+        <ChevronDown className="hidden size-4 md:block" aria-hidden />
       </button>
       {open && (
         <div
@@ -52,7 +52,7 @@ export function BrandMenu() {
           role="dialog"
           aria-label="브랜드 색"
           onBlur={(e) => { if (e.relatedTarget && !panel.current?.contains(e.relatedTarget) && e.relatedTarget !== trigger.current) setOpen(false) }}
-          className="absolute right-4 top-full z-50 mt-1 grid w-[296px] max-w-[calc(100vw-32px)] max-h-[calc(100dvh-120px)] overflow-y-auto gap-3 rounded-md bg-surface p-4 shadow-overlay glow sm:right-6"
+          className="absolute right-3 top-[56px] md:top-full z-50 mt-1 grid w-[296px] max-w-[calc(100vw-32px)] max-h-[calc(100dvh-120px)] overflow-y-auto gap-3 rounded-md bg-surface p-4 shadow-overlay glow md:right-6"
         >
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="one-line text-sm font-medium leading-5 text-text">{name}</h2>
