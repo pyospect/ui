@@ -1,6 +1,7 @@
 import { Monitor, Moon, Sun } from "lucide-react"
 import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from "react"
 import { useRoute, href } from "@/lib/router"
+import { VisitAnalytics } from "@/site/visit-analytics"
 import { BrandMenu } from "@/site/brand-menu"
 import { Home } from "@/pages/Home"
 import { cn } from "@/lib/utils"
@@ -148,6 +149,7 @@ export default function App() {
           </nav>
         </div>
       </footer>
+      <VisitAnalytics route={path} />
     </div>
   )
 }

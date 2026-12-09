@@ -22,7 +22,9 @@ jobs:
       - run: npm run check
       - run: npm run registry:build
       - run: npm run build
-        env: { BASE_PATH: / }
+        env:
+          BASE_PATH: /
+          VITE_GA4_MEASUREMENT_ID: ${{ vars.VITE_GA4_MEASUREMENT_ID }}
       # Vite must ship the installable Select/laboratory and current design docs.
       - name: verify published artifacts
         run: |
