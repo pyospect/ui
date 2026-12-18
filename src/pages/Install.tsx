@@ -30,7 +30,8 @@ export function Install() {
         <InstallCard title="내 브랜드 색으로" command={'cd my-app && npx pyospectui --brand "#3366FF" --overwrite'}>
           <a href={href("/themes")} className="site-link w-fit text-sm underline underline-offset-4">테마 만들기</a>
         </InstallCard>
-        <p className="site-copy site-prose text-text-2 text-pretty">몇 개만 고르려면 <code className="font-mono text-xs">npx pyospectui button card</code>처럼 이름을 붙여요. shadcn 명령을 그대로 쓰고 싶으면 레지스트리 주소는 <code className="font-mono text-xs">{installRegistry}</code>이에요. <a className="site-link underline underline-offset-4" href={installRegistry}>설치용 레지스트리 JSON 열기</a></p>
+        <InstallCard title="선택 설치 예시" command="npx pyospectui button card" />
+        <a className="site-link w-fit text-sm underline underline-offset-4" href={installRegistry}>shadcn 설치용 레지스트리 JSON</a>
       </div>
     </PageFrame>
   )
