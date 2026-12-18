@@ -80,7 +80,7 @@ export default function App() {
   }, [page.title, path])
 
   const screen = page.kind === "docs" ? <Docs slug={page.slug} />
-    : page.kind === "missing" ? <PageFrame title={page.title} sub="주소를 확인하거나 첫 화면에서 다시 시작해 주세요."><a className="site-link w-fit underline underline-offset-4" href={href("/")}>pyospectui 첫 화면</a></PageFrame>
+    : page.kind === "missing" ? <PageFrame title={page.title}><a className="site-link w-fit underline underline-offset-4" href={href("/")}>pyospectui 첫 화면</a></PageFrame>
     : path === "/install" ? <Install />
     : path === "/rules" ? <Rules />
     : path === "/themes" ? <Themes />

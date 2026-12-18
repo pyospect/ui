@@ -19,7 +19,7 @@ const RULES: [string, string][] = [
 
 export function Rules() {
   return (
-    <PageFrame title="규칙" sub="간격, 글자, 색, 움직임을 정하는 기준이에요. AI에게 전달할 전체 규칙은 TASTE.md에 있어요.">
+    <PageFrame title="규칙">
       <dl className="max-w-[720px]">
         {RULES.map(([label, description]) => (
           <div key={label} className="grid gap-2 py-4 sm:grid-cols-[112px_1fr] sm:gap-6">

@@ -46,7 +46,6 @@ export function Docs({ slug }: { slug: string }) {
       {demo ? <DocArticle key={demo.slug} demo={demo} /> : <article className={styles.article}>
         <header className={styles.pageHeading}>
           <h1 className="site-heading brand-heading">문서를 찾을 수 없어요</h1>
-          <p className="site-copy brand-body text-text-2">주소를 확인하거나 컴포넌트 목록에서 보고 싶은 문서를 골라 주세요.</p>
         </header>
         <a href={href(DOCS_HOME)} className={styles.returnLink}>첫 컴포넌트 문서 보기</a>
       </article>}
@@ -66,15 +65,12 @@ function DocArticle({ demo }: { demo: Demo }) {
         <header className={styles.pageHeading}>
           <h1 className="site-heading brand-heading font-medium">{demo.title}</h1>
           <div className="text-xs font-medium leading-4 text-text-3">{demo.group}</div>
-          <p className="site-copy brand-body text-text-2 text-pretty">{demo.summary}</p>
         </header>
 
         <section className={styles.section} aria-labelledby="doc-install-title">
           <h2 id="doc-install-title" className={styles.sectionTitle}>설치</h2>
           <CopyCommand command={`npx pyospectui ${demo.slug}`} />
-          <p className="site-copy site-prose text-text-2 text-pretty">
-            프로젝트에 pyospect 테마가 없으면 테마를 먼저 같이 받아요. 이미 있으면 컴포넌트만 받고 색은 그대로예요. 브랜드 색은 <a href={href("/themes")} className="site-link font-medium underline underline-offset-4">테마 페이지</a>에서 골라요.
-          </p>
+          <a href={href("/themes")} className="site-link w-fit text-sm underline underline-offset-4">테마 만들기</a>
         </section>
 
         <section className={styles.section} aria-labelledby="doc-preview-title">
