@@ -1,0 +1,9 @@
+.title {
+  width: min(100% - 2rem, 1376px);
+  margin: auto;
+  padding-top: var(--pyo-section-gap, 56px);
+}
+
+.shell {
+  --pyo-section-gap: 2rem;
+}

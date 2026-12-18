@@ -59,7 +59,6 @@ export function BrandMenu() {
             <span className="shrink-0 font-mono text-xs leading-4 text-text-3">{theme.seed}</span>
           </div>
           <Swatches className="grid grid-cols-[repeat(auto-fit,minmax(44px,1fr))]" />
-          <p className="text-xs leading-4 text-text-2 text-pretty">고르면 사이트 전체가 그 색으로 바뀌어요. 이 브라우저에 기억해 둘게요.</p>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" hierarchy="secondary" onClick={resetBrand} disabled={key === DEFAULT_BRAND}>기본으로 되돌리기</Button>
             <a href={href("/themes")} onClick={() => setOpen(false)} className="site-link inline-flex items-center rounded-full px-3 text-sm font-medium underline underline-offset-4">브랜드 색 직접 고르기</a>

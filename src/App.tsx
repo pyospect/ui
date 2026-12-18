@@ -24,7 +24,7 @@ class RouteBoundary extends Component<{ children: ReactNode }, { failed: boolean
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
   render() {
-    if (this.state.failed) return <main className="mx-auto grid max-w-[1160px] gap-6 px-6 py-14"><h1 className="site-heading brand-heading">화면을 불러오지 못했어요</h1><p className="site-copy brand-body text-text-2">연결 상태를 확인하고 다시 시도해 주세요.</p><button type="button" className="w-fit rounded-full bg-brand px-6 py-3 text-sm font-medium text-brand-text" onClick={() => window.location.reload()}>다시 불러오기</button></main>
+    if (this.state.failed) return <main className="mx-auto grid max-w-[1160px] gap-6 px-6 py-14"><h1 className="site-heading brand-heading">화면을 불러오지 못했어요</h1><button type="button" className="w-fit rounded-full bg-brand px-6 py-3 text-sm font-medium text-brand-text" onClick={() => window.location.reload()}>다시 불러오기</button></main>
     return this.props.children
   }
 }
@@ -80,7 +80,7 @@ export default function App() {
   }, [page.title, path])
 
   const screen = page.kind === "docs" ? <Docs slug={page.slug} />
-    : page.kind === "missing" ? <PageFrame title={page.title} sub="주소를 확인하거나 첫 화면에서 다시 시작해 주세요."><a className="site-link w-fit underline underline-offset-4" href={href("/")}>pyospectui 첫 화면</a></PageFrame>
+    : page.kind === "missing" ? <PageFrame title={page.title}><a className="site-link w-fit underline underline-offset-4" href={href("/")}>pyospectui 첫 화면</a></PageFrame>
     : path === "/install" ? <Install />
     : path === "/rules" ? <Rules />
     : path === "/themes" ? <Themes />
@@ -138,8 +138,7 @@ export default function App() {
         <div className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 sm:grid-cols-[1fr_auto] sm:px-6">
           <div className="grid gap-2">
             <div className="flex items-center gap-2 text-base font-medium leading-6 tracking-normal text-text"><img src={`${import.meta.env.BASE_URL}favicon.svg`} className="size-5 shrink-0" width="20" height="20" alt="" />pyospectui</div>
-            <p className="text-sm leading-5 text-text-2 text-pretty">한국어 제품을 만들 때 쓰는 디자인 규칙과 컴포넌트를 공개해요.</p>
-            <p className="text-xs leading-4 text-text-3">고경표가 만들어요. MIT 라이선스. v{version}</p>
+            <p className="text-xs leading-4 text-text-3">고경표 · MIT · v{version}</p>
           </div>
           <nav aria-label="프로젝트와 참고 문서" className="grid content-start gap-1 text-sm leading-5 text-text-2">
             <a href={HELP_LINK.href} className={footerClass}>{HELP_LINK.label}</a>
